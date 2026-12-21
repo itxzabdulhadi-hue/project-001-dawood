@@ -62,8 +62,14 @@ api.use(auth.csrf);
 api.get('/me', (req, res) => ok(res, { user: { id: req.user.id, name: req.user.name, email: req.user.email, role: req.user.role_name, role_slug: req.user.role_slug }, permissions: req.user.perms }));
 
 // file upload (product / banner images)
-const uploadDir = path.join(__dirname, '..', '..', 'public', 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const uploadDir = process.env.VERCEL
+  ? '/tmp/3meem-uploads' // Vercel's FS is read-only; stage uploads in /tmp (demo only — not served)
+  : path.join(__dirname, '..', '..', 'public', 'uploads');
+try {
+  if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+} catch (e) {
+  console.warn('[admin] could not create uploadDir', uploadDir, '-', e.message);
+}
 const upload = multer({ storage: multer.diskStorage({ destination: (r, f, cb) => cb(null, uploadDir), filename: (r, f, cb) => cb(null, nanoid(12) + path.extname(f.originalname).toLowerCase()) }), limits: { fileSize: 5 * 1024 * 1024 }, fileFilter: (r, f, cb) => cb(null, /^image\//.test(f.mimetype)) });
 api.post('/upload', auth.requireAny(['products:manage', 'cms:manage', 'collections:manage']), upload.single('file'), (req, res) => {
   if (!req.file) return fail(res, 'No file uploaded'); return ok(res, { url: '/uploads/' + req.file.filename }); });

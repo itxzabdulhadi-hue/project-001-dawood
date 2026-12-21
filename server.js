@@ -37,7 +37,7 @@ app.use('/api', commerce);
 app.use('/api/admin', admin);
 
 // ---- static ----
-app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '1d' }));
+app.use('/assets', express.static(path.join(PUBLIC, 'assets'), { maxAge: '1d' }));
 app.use('/uploads', express.static(path.join(PUBLIC, 'uploads'), { maxAge: '1d' }));
 app.use(express.static(PUBLIC, { maxAge: '1h' }));
 
@@ -68,6 +68,13 @@ app.get(/^\/admin\/.*/, (req, res) => {
 // API 404
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Unknown API route' }));
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`3MEEM platform listening on http://0.0.0.0:${PORT}`);
-});
+// Export the app so serverless platforms (Vercel) can import it as a request handler.
+module.exports = app;
+
+// Only bind a TCP port when run as a standalone server (local `npm start`),
+// not when required by a serverless runtime (Vercel imports this module).
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`3MEEM platform listening on http://0.0.0.0:${PORT}`);
+  });
+}

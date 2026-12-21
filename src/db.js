@@ -4,8 +4,16 @@ const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+// On Vercel (read-only FS) the DB must live in /tmp; derive the data dir from DATABASE_PATH when set.
+const DATA_DIR = process.env.DATABASE_PATH
+  ? path.dirname(process.env.DATABASE_PATH)
+  : path.join(__dirname, '..', 'data');
+try {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch (e) {
+  // Read-only filesystem (e.g. Vercel). Only fatal if the DB file path itself is unwritable.
+  console.warn('[db] could not create DATA_DIR', DATA_DIR, '-', e.message);
+}
 
 const DB_PATH = process.env.DATABASE_PATH || path.join(DATA_DIR, 'store.db');
 const db = new DatabaseSync(DB_PATH);
