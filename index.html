@@ -64,7 +64,6 @@ body.dragging *{user-select:none !important;}
 #nav.dark .pill .hl{background:var(--cream);}
 #nav.dark .pill a{color:var(--cream);}
 .nav-right{display:flex;align-items:center;gap:10px;}
-.chip{height:37px;display:flex;align-items:center;padding:0 12px;border:1.5px solid currentColor;border-radius:99px;font-size:13px;font-weight:600;}
 .basket{position:relative;display:flex;align-items:center;height:37px;padding:0 12px 0 10px;border:1.5px solid currentColor;border-radius:99px;gap:8px;background:transparent;}
 .basket svg{width:18px;height:18px;}
 .badge{position:absolute;top:-8px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--ink);color:var(--cream);
@@ -104,8 +103,7 @@ body.dragging *{user-select:none !important;}
   z-index:60;pointer-events:none;font-size:96px;}
 #title .word{display:inline-block;white-space:nowrap;margin:0 .12em;}
 #title .word span{display:inline-block;transform:translateY(110%);opacity:0;}
-#count{position:absolute;top:calc(50% + 215px);right:calc(50% - 720px + 28px);font-family:'Archivo Black',sans-serif;font-size:200px;
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9);z-index:1;pointer-events:none;line-height:1;opacity:0;}
+#count{display:none !important;}
 #count .cwrap{display:inline-block;}
 #count .out{display:inline-block;transform:translateY(0);}
 #play{position:absolute;left:50%;top:calc(50% + 200px);transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
@@ -137,6 +135,8 @@ body.dragging *{user-select:none !important;}
 .in-icons button.active{background:var(--cream);color:var(--ink);}
 .in-cap{position:absolute;right:42px;top:596px;width:240px;text-align:right;font-family:'DM Mono',monospace;font-size:14px;
   letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,.92);}
+/* Inside section: text elements hidden (bottle flip only) */
+.in-head,.in-num,.in-cap,.in-icons{display:none !important;}
 
 /* ===== Section 3: Shop ===== */
 #shop{background:var(--cream);padding:96px 39px 80px;position:relative;z-index:0;}
@@ -201,7 +201,6 @@ body.dragging *{user-select:none !important;}
   .pill{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));top:auto;margin:0;justify-content:center;
     background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 0;}
   .brand .wm,#nav .firstdib{display:none;}
-  .chip{display:none;}
   #flavors{} 
   #title{top:auto;bottom:calc(120px + env(safe-area-inset-bottom));font-size:clamp(40px,12.5vw,64px);}
   #count{top:76px;right:14px;font-size:56px;}
@@ -267,8 +266,7 @@ body.dragging *{user-select:none !important;}
     <a href="#range" data-sec="range">Range</a>
   </div>
   <div class="nav-right">
-    <div class="chip">% OFF</div>
-    <div class="basket" id="basket">
+        <div class="basket" id="basket">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
       <span>Cart</span>
       <span class="badge" id="badge">0</span>
@@ -317,14 +315,13 @@ body.dragging *{user-select:none !important;}
 </section>
 <div id="inFront">
   <div class="frame">
-    <div class="in-head"><span class="hwrap"><span class="line">REAL FOOD, / FIRST</span></span></div>
+    <div class="in-head"><span class="hwrap"><span class="line">PRESSED, / NOT BAKED</span></span></div>
     <div class="in-icons">
       <button data-step="0" class="active"></button>
       <button data-step="1"></button>
       <button data-step="2"></button>
-      <button data-step="3"></button>
     </div>
-    <div class="in-cap">Oats, nuts, fruit. / Nothing you can't say.</div>
+    <div class="in-cap">Real ingredients. / Clean energy.</div>
   </div>
 </div>
 
@@ -768,7 +765,6 @@ const inHead=document.querySelector('.in-head .line');
 const inCap=document.querySelector('.in-cap');
 const inIcons=[...document.querySelectorAll('.in-icons button')];
 const STEPS=[
-  {head:'REAL FOOD, / FIRST',cap:'Oats, nuts, fruit. / Nothing you can\'t say.',ry:0},
   {head:'PRESSED, / NOT BAKED',cap:'Real ingredients. / Clean energy.',ry:180},
   {head:'WRAPPED / SAME DAY',cap:'Cold-pressed at dawn. / Sealed by noon.',ry:360},
   {head:null,cap:'12g plant protein. / No crash.',ry:720},
@@ -786,20 +782,10 @@ function setStep(step){
   const turns=Math.abs(to.ry-flipAngle)/180;
   const dur=clamp(720*Math.max(0.4,Math.min(2,turns)),720*0.4,720*2);
   flipTween={from:flipAngle,to:to.ry,dur,start:performance.now()};
-  // text crossfade (cancel finished animations so the storm-fade inline opacity can take over)
-  if(!REDUCED){
-    const an=(el,txt)=>{
-      const a=el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-10px)',opacity:0}],{duration:240,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-      a.finished.then(()=>{el.textContent=txt;a.cancel();
-        const a2=el.animate([{transform:'translateY(14px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-        a2.finished.then(()=>a2.cancel());});
-    };
-    const headTxt = step===3 ? FLAVORS[((jT%5)+5)%5].name : to.head;
-    an(inHead, headTxt); an(inNum,('0'+(step+1)).slice(-2)); an(inCap, to.cap);
-  } else {inNum.textContent=('0'+(step+1)).slice(-2);inCap.textContent=to.cap;if(step!==3)inHead.textContent=to.head;else setHeadline(jT);}
+  // flip text hidden (bottle flip only)
 }
 inIcons.forEach(b=>b.addEventListener('click',()=>{
-  const step=+b.dataset.step;const secH=inside.offsetHeight-vh;const target=step*0.19*(secH);
+  const step=+b.dataset.step;const secH=inside.offsetHeight-vh;const target=(step+0.5)*(0.68/STEPS.length)*(secH);
   smoothScrollTo(inside.offsetTop+target);
 }));
 
@@ -808,12 +794,14 @@ function updateInside(now){
   const secH=inside.offsetHeight;
   const p=clamp(-r.top/(secH-vh),0,1);
   window._p=p;
-  const step=Math.floor(Math.min(p,0.759)/0.19);
-  if(step!==insideStep) setStep(clamp(step,0,3));
+  const span=0.68/STEPS.length;
+  const step=Math.floor(Math.min(p,0.68)/span);
+  const sc=clamp(step,0,STEPS.length-1);
+  if(sc!==insideStep) setStep(sc);
   stormQ=clamp((p-0.76)/0.24,0,1);
   // flip tween
   if(flipTween){const t=clamp((now-flipTween.start)/flipTween.dur,0,1);const e=-(Math.cos(Math.PI*t)-1)/2;flipAngle=lerp(flipTween.from,flipTween.to,e);if(t>=1)flipTween=null;}
-  if(REDUCED){flipAngle=STEPS[clamp(step,0,3)].ry;}
+  if(REDUCED){flipAngle=STEPS[sc].ry;}
   // front layer sticky emulation
   let pinY=0;const btm=r.top+secH;
   if(r.top>0) pinY=r.top; else if(btm<vh) pinY=btm-vh; else pinY=0;
