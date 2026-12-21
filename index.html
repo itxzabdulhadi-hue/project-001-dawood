@@ -17,7 +17,7 @@
   --ink:#1c1a1f;
   --cream:#f0e8e0;
   --dark:#191a1e;
-  --flav:#c8923f;
+  --flav:#c0392b;
   --rv:transparent;
   --ease:cubic-bezier(.22,.8,.24,1);
   --sheet:url('./assets/sheet.webp');
@@ -76,7 +76,7 @@ body.dragging *{user-select:none !important;}
 #nav.dark .dib{display:flex;}
 
 /* ===== Intro ===== */
-#intro{position:fixed;inset:0;z-index:100;background:#c8923f;overflow:hidden;}
+#intro{position:fixed;inset:0;z-index:100;background:#c0392b;overflow:hidden;}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 #intro .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:var(--cream);opacity:0;pointer-events:none;}
@@ -261,10 +261,10 @@ body.dragging *{user-select:none !important;}
   </div>
   <div class="pill" id="navpill">
     <span class="hl" id="navhl"></span>
-    <a href="#flavors" data-sec="flavors">Flavors</a>
-    <a href="#inside" data-sec="inside">Inside</a>
+    <a href="#inside" data-sec="inside">Home</a>
+    <a href="#flavors" data-sec="flavors">Scents</a>
     <a href="#shop" data-sec="shop">Shop</a>
-    <a href="#range" data-sec="range">Range</a>
+    <a href="#range" data-sec="range">Review</a>
   </div>
   <div class="nav-right">
     <div class="chip">% OFF</div>
@@ -299,7 +299,7 @@ body.dragging *{user-select:none !important;}
     </svg>
   </button>
   <h1 id="title" class="disp" aria-live="polite"></h1>
-  <div id="count" class="cwrap"><span class="out">02</span></div>
+  <div id="count" class="cwrap"><span class="out">01</span></div>
   <button id="auto" aria-pressed="true">
     <span class="ring" id="autoicon"></span><span class="lbl">AUTOPLAY</span>
   </button>
@@ -317,14 +317,13 @@ body.dragging *{user-select:none !important;}
 </section>
 <div id="inFront">
   <div class="frame">
-    <div class="in-head"><span class="hwrap"><span class="line">REAL FOOD, / FIRST</span></span></div>
+    <div class="in-head"><span class="hwrap"><span class="line">PRESSED, / NOT BAKED</span></span></div>
     <div class="in-icons">
       <button data-step="0" class="active"></button>
       <button data-step="1"></button>
       <button data-step="2"></button>
-      <button data-step="3"></button>
     </div>
-    <div class="in-cap">Oats, nuts, fruit. / Nothing you can't say.</div>
+    <div class="in-cap">Real ingredients. / Clean energy.</div>
   </div>
 </div>
 
@@ -357,7 +356,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 /* ===================== DATA ===================== */
 const SW=2688, SH=1520;
 const FLAVORS=[
-  {name:'Oud Noir',      color:'#8f4b3a', bit:1,
+  {name:'Oud Noir',      color:'#c0392b', bit:1,
     top:'Bergamot, Pink Pepper', heart:'Oud, Rose', base:'Amber, White Musk',
     comp:'Agarwood, bergamot, pink pepper, rose, amber, white musk.'},
   {name:'Amber Oud',     color:'#c8923f', bit:0,
@@ -591,7 +590,7 @@ function arcState(k){
 }
 
 /* ===================== STATE / TWEEN ===================== */
-let pos=1, target=1, jT=1;
+let pos=0, target=0, jT=0;
 let posTween=null, dragging=false;
 let lastInteract=performance.now();
 let autoplayOn=!REDUCED;
@@ -768,10 +767,9 @@ const inHead=document.querySelector('.in-head .line');
 const inCap=document.querySelector('.in-cap');
 const inIcons=[...document.querySelectorAll('.in-icons button')];
 const STEPS=[
-  {head:'REAL FOOD, / FIRST',cap:'Oats, nuts, fruit. / Nothing you can\'t say.',ry:0},
-  {head:'PRESSED, / NOT BAKED',cap:'Real ingredients. / Clean energy.',ry:180},
-  {head:'WRAPPED / SAME DAY',cap:'Cold-pressed at dawn. / Sealed by noon.',ry:360},
-  {head:null,cap:'12g plant protein. / No crash.',ry:720},
+  {head:'PRESSED, / NOT BAKED',cap:'Real ingredients. / Clean energy.',ry:0},
+  {head:'WRAPPED / SAME DAY',cap:'Cold-pressed at dawn. / Sealed by noon.',ry:180},
+  {head:null,cap:'12g plant protein. / No crash.',ry:360},
 ];
 let insideStep=-1, flipAngle=0, flipTween=null, stormQ=0;
 function setHeadline(idx){
@@ -794,12 +792,12 @@ function setStep(step){
         const a2=el.animate([{transform:'translateY(14px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
         a2.finished.then(()=>a2.cancel());});
     };
-    const headTxt = step===3 ? FLAVORS[((jT%5)+5)%5].name : to.head;
+    const headTxt = (to.head===null) ? FLAVORS[((jT%5)+5)%5].name : to.head;
     an(inHead, headTxt); an(inNum,('0'+(step+1)).slice(-2)); an(inCap, to.cap);
-  } else {inNum.textContent=('0'+(step+1)).slice(-2);inCap.textContent=to.cap;if(step!==3)inHead.textContent=to.head;else setHeadline(jT);}
+  } else {inNum.textContent=('0'+(step+1)).slice(-2);inCap.textContent=to.cap;if(to.head!==null)inHead.textContent=to.head;else setHeadline(jT);}
 }
 inIcons.forEach(b=>b.addEventListener('click',()=>{
-  const step=+b.dataset.step;const secH=inside.offsetHeight-vh;const target=step*0.19*(secH);
+  const step=+b.dataset.step;const secH=inside.offsetHeight-vh;const target=(step+0.5)*(0.68/STEPS.length)*(secH);
   smoothScrollTo(inside.offsetTop+target);
 }));
 
@@ -808,12 +806,14 @@ function updateInside(now){
   const secH=inside.offsetHeight;
   const p=clamp(-r.top/(secH-vh),0,1);
   window._p=p;
-  const step=Math.floor(Math.min(p,0.759)/0.19);
-  if(step!==insideStep) setStep(clamp(step,0,3));
+  const span=0.68/STEPS.length;
+  const step=Math.floor(Math.min(p,0.68)/span);
+  const sc=clamp(step,0,STEPS.length-1);
+  if(sc!==insideStep) setStep(sc);
   stormQ=clamp((p-0.76)/0.24,0,1);
   // flip tween
   if(flipTween){const t=clamp((now-flipTween.start)/flipTween.dur,0,1);const e=-(Math.cos(Math.PI*t)-1)/2;flipAngle=lerp(flipTween.from,flipTween.to,e);if(t>=1)flipTween=null;}
-  if(REDUCED){flipAngle=STEPS[clamp(step,0,3)].ry;}
+  if(REDUCED){flipAngle=STEPS[sc].ry;}
   // front layer sticky emulation
   let pinY=0;const btm=r.top+secH;
   if(r.top>0) pinY=r.top; else if(btm<vh) pinY=btm-vh; else pinY=0;
@@ -996,9 +996,8 @@ const navLinks=[...document.querySelectorAll('#navpill a')];
 const navhl=document.getElementById('navhl');
 function updateNav(){
   const nav=document.getElementById('nav');
-  const secs=['flavors','inside','shop','range'].map(id=>document.getElementById(id));
   let active=0;
-  secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=vh*0.35)active=i;});
+  navLinks.forEach((a,i)=>{const r=document.getElementById(a.dataset.sec).getBoundingClientRect();if(r.top<=vh*0.35)active=i;});
   navLinks.forEach((a,i)=>a.classList.toggle('active',i===active));
   const link=navLinks[active];const lr=link.getBoundingClientRect();const pr=nav.querySelector('.pill').getBoundingClientRect();
   navhl.style.left=(lr.left-pr.left)+'px';navhl.style.width=lr.width+'px';
@@ -1049,7 +1048,7 @@ function enterHero(){
   ['play','count','auto'].forEach((id,i)=>{const el=document.getElementById(id);el.style.opacity='1';});
   lastInteract=performance.now();
   if(!REDUCED){
-    pos=-2.6;posTween={from:-2.6,to:1,dur:1700,start:performance.now(),curve:cubicBezier(.16,1,.3,1)};
+    pos=-2.6;posTween={from:-2.6,to:0,dur:1700,start:performance.now(),curve:cubicBezier(.16,1,.3,1)};
   }
   startBits();
 }
@@ -1080,8 +1079,8 @@ async function init(){
   for(let i=0;i<11;i++) bars.push(makeBar());
   traveller=makeBar();
   setAutoIcon();
-  setTitle(FLAVORS[1].name);fitTitle(FLAVORS[1].name);setCounter(1);
-  document.documentElement.style.setProperty('--flav', FLAVORS[1].color);
+  setTitle(FLAVORS[0].name);fitTitle(FLAVORS[0].name);setCounter(0);
+  document.documentElement.style.setProperty('--flav', FLAVORS[0].color);
   refreshPack();
   if(REDUCED){enterHero();}
   else startIntro();
