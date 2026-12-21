@@ -1,19 +1,16 @@
 {
   "version": 2,
   "buildCommand": null,
-  "outputDirectory": "public",
-  "rewrites": [
-    { "source": "/shop", "destination": "/shop.html" },
-    { "source": "/product", "destination": "/product.html" },
-    { "source": "/cart", "destination": "/cart.html" },
-    { "source": "/checkout", "destination": "/checkout.html" },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/(.*)", "destination": "/admin/index.html" }
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/index.js" }
   ],
   "functions": {
-    "api/[...path].js": {
+    "api/index.js": {
       "maxDuration": 30,
-      "includeFiles": "src/migrations/**"
+      "includeFiles": [
+        "public/**",
+        "src/migrations/**"
+      ]
     }
   }
 }
