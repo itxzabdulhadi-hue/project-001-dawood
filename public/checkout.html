@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · 3MEEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500&family=DM+Mono&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/store.css">
+</head>
+<body class="ec">
+<nav class="topnav">
+  <a class="brand" href="/">3MEEM</a>
+  <div class="links">
+    <a href="/">Home</a><a href="/shop">Shop</a>
+    <a href="/shop?collection=woody-oud">Collections</a>
+    <a href="/#bestsellers">Best Sellers</a><a href="/#story">About</a>
+    <a href="/admin" class="nav-admin">Admin</a>
+  </div>
+  <div class="basket" id="basket">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span>Cart</span><span class="badge" id="badge">0</span>
+  </div>
+</nav>
+<main class="page">
+  <div class="page-head"><span class="kicker">Secure Checkout</span><h1>Checkout</h1></div>
+  <div class="two" id="checkoutRoot">
+    <div class="panel">
+      <form id="checkoutForm">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 12px">Contact &amp; Delivery</h3>
+        <div class="field"><label>Full name</label><input name="name" required></div>
+        <div class="row2">
+          <div class="field"><label>Phone</label><input name="phone" required placeholder="+92 300 0000000"></div>
+          <div class="field"><label>Email</label><input name="email" type="email" placeholder="optional"></div>
+        </div>
+        <div class="field"><label>Address</label><textarea name="address" required placeholder="Street, area, landmark"></textarea></div>
+        <div class="row2">
+          <div class="field"><label>City</label><select name="city" id="citySel" required></select></div>
+          <div class="field"><label>Postal code</label><input name="postal" required></div>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin:22px 0 12px">Payment</h3>
+        <div id="payMethods"></div>
+        <div class="field" style="margin-top:14px"><label>Discount code</label>
+          <div style="display:flex;gap:8px"><input id="coupon" placeholder="e.g. SAVE20"><button type="button" id="applyCoupon" class="btn btn-ghost" style="padding:12px 18px">Apply</button></div>
+          <div id="couponMsg" style="font-size:12px;color:var(--muted);margin-top:6px"></div>
+        </div>
+        <button type="submit" class="btn btn-dark" id="placeBtn" style="width:100%;margin-top:18px;padding:16px">Place Order</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">No online payment is processed here. Cash on Delivery and bank transfer are confirmed by our team after you place the order.</p>
+      </form>
+    </div>
+    <div class="panel" id="summaryPanel"></div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><div class="logo">3MEEM</div><p style="color:rgba(243,236,227,.7);font-size:13.5px;max-width:240px;margin-top:10px">Luxury fragrances, crafted in Pakistan.</p></div>
+    <div><h4>Shop</h4><a href="/shop">All</a><a href="/shop?collection=woody-oud">Woody &amp; Oud</a></div>
+    <div><h4>Company</h4><a href="/#story">About</a><a href="/admin">Admin</a></div>
+    <div><h4>Contact</h4><a href="#">care@3meem.com</a><a href="#">+92 21 0000000</a></div>
+  </div>
+  <div class="foot-bottom">© 2026 3MEEM · All rights reserved.</div>
+</footer>
+<div id="cartOverlay" class="ec-overlay"></div>
+<aside id="cartDrawer" class="ec-drawer">
+  <header><span>Your Cart</span><button id="cartClose" aria-label="Close cart">&times;</button></header>
+  <div id="cartItems" class="ec-cart-items"></div>
+  <footer><div class="ec-sub"><span>Subtotal</span><span id="cartSubtotal">Rs 0</span></div>
+  <button id="cartCheckout" class="ec-checkout">Checkout</button></footer>
+</aside>
+<script src="/js/api.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/store.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>

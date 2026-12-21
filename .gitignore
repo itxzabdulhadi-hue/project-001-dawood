@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# runtime DB & uploads
+/data
+public/uploads
+*.db
+*.db-wal
+*.db-shm
+
+# env / secrets
+.env
+.env.*
+
+# build / deploy artifacts
+.vercel
+dist
+build
+coverage
+*.log
+.DS_Store
