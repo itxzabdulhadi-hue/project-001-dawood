@@ -138,6 +138,9 @@ body.dragging *{user-select:none !important;}
 .in-cap{position:absolute;right:42px;top:596px;width:240px;text-align:right;font-family:'DM Mono',monospace;font-size:14px;
   letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,.92);}
 
+/* Inside section: text elements hidden (bottle flip only) */
+.in-head,.in-num,.in-cap,.in-icons{display:none !important;}
+
 /* ===== Section 3: Shop ===== */
 #shop{background:var(--cream);padding:96px 39px 80px;position:relative;z-index:0;}
 #shop h2{font-family:'Archivo Black',sans-serif;font-size:94px;line-height:0.86;margin:0;}
@@ -782,17 +785,6 @@ function setStep(step){
   const turns=Math.abs(to.ry-flipAngle)/180;
   const dur=clamp(720*Math.max(0.4,Math.min(2,turns)),720*0.4,720*2);
   flipTween={from:flipAngle,to:to.ry,dur,start:performance.now()};
-  // text crossfade (cancel finished animations so the storm-fade inline opacity can take over)
-  if(!REDUCED){
-    const an=(el,txt)=>{
-      const a=el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-10px)',opacity:0}],{duration:240,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-      a.finished.then(()=>{el.textContent=txt;a.cancel();
-        const a2=el.animate([{transform:'translateY(14px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-        a2.finished.then(()=>a2.cancel());});
-    };
-    const headTxt = (to.head===null) ? FLAVORS[((jT%5)+5)%5].name : to.head;
-    an(inHead, headTxt); an(inNum,('0'+(step+1)).slice(-2)); an(inCap, to.cap);
-  } else {inNum.textContent=('0'+(step+1)).slice(-2);inCap.textContent=to.cap;if(to.head!==null)inHead.textContent=to.head;else setHeadline(jT);}
 }
 inIcons.forEach(b=>b.addEventListener('click',()=>{
   const step=+b.dataset.step;const secH=inside.offsetHeight-vh;const target=(step+0.5)*(0.68/STEPS.length)*(secH);
