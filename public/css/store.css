@@ -89,19 +89,6 @@ a{color:inherit}
 /* nav admin link */
 .nav-admin{border:1px solid var(--line);border-radius:99px;padding:7px 14px !important;font-size:12px !important;margin-left:8px}
 
-/* ===== Bottle canvas in hero ===== */
-#flavors #bottleCanvas{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(46vw,560px);height:min(80vh,720px);z-index:40;cursor:grab;touch-action:none}
-#flavors #bottleCanvas:active{cursor:grabbing}
-@media(max-width:900px){#flavors #bottleCanvas{right:50%;transform:translate(50%,-46%);width:86vw;height:52vh;top:46%}}
-.bottle-ui{position:absolute;right:4%;bottom:90px;z-index:45;display:flex;gap:8px}
-@media(max-width:900px){.bottle-ui{right:50%;transform:translateX(50%);bottom:30px}}
-.bottle-ui button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,236,227,.4);background:rgba(14,13,16,.4);color:var(--cream);cursor:pointer;font-size:16px;backdrop-filter:blur(6px)}
-.bottle-hotspot{position:absolute;z-index:46;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#16140f;border:none;cursor:pointer;font-weight:700;font-family:'DM Mono',monospace;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);transform:translate(-50%,-50%)}
-.bottle-panel{position:absolute;z-index:47;max-width:230px;background:rgba(14,13,16,.86);color:var(--cream);border:1px solid rgba(243,236,227,.18);border-radius:12px;padding:14px 16px;font-family:'Jost',sans-serif;backdrop-filter:blur(8px);transform:translate(-50%,-110%);pointer-events:none;opacity:0;transition:opacity .2s}
-.bottle-panel.show{opacity:1}
-.bottle-panel h4{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:18px}
-.bottle-panel .k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft)}
-.bottle-panel p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:rgba(243,236,227,.85)}
 
 /* ===== generic page chrome for /shop /product /cart /checkout ===== */
 .page{padding:120px 24px 80px;max-width:1180px;margin:0 auto}
@@ -180,16 +167,6 @@ a{color:inherit}
 .foot-bottom{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(243,236,227,.12);font-size:12px;font-family:'DM Mono',monospace;color:rgba(243,236,227,.4)}
 @media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}
 
-/* ===== bottle 3D UI ===== */
-.bottle-ui{position:absolute;inset:0;pointer-events:none;font-family:'Jost',sans-serif}
-.bottle-hotspot{position:absolute;top:0;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:auto;border-radius:50%;border:1px solid rgba(201,162,74,.9);background:rgba(255,248,238,.85);box-shadow:0 0 0 6px rgba(201,162,74,.14);cursor:pointer;transition:transform .15s ease,opacity .2s}
-.bottle-hotspot::after{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--gold)}
-.bottle-hotspot:hover{transform:scale(1.25)}
-.bottle-tip{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(28,26,31,.92);color:#f3ece3;font-size:11px;padding:5px 9px;border-radius:6px;opacity:0;transition:opacity .15s;pointer-events:none;letter-spacing:.02em}
-.bottle-hotspot:hover .bottle-tip{opacity:1}
-.bottle-hint{position:absolute;left:18px;bottom:14px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(28,26,31,.55);background:rgba(251,247,241,.7);padding:6px 10px;border-radius:99px;backdrop-filter:blur(4px)}
-.bottle-reset{position:absolute;right:18px;bottom:14px;pointer-events:auto;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;padding:7px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(251,247,241,.8);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
-.bottle-reset:hover{background:var(--ink);color:#f3ece3}
 
 /* ===== inner pages common ===== */
 .page{max-width:1180px;margin:90px auto 0;padding:0 24px 20px}
