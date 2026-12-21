@@ -317,13 +317,12 @@ body.dragging *{user-select:none !important;}
 </section>
 <div id="inFront">
   <div class="frame">
-    <div class="in-head"><span class="hwrap"><span class="line">PRESSED, / NOT BAKED</span></span></div>
+    <div class="in-head"><span class="hwrap"><span class="line">WRAPPED / SAME DAY</span></span></div>
     <div class="in-icons">
       <button data-step="0" class="active"></button>
       <button data-step="1"></button>
-      <button data-step="2"></button>
     </div>
-    <div class="in-cap">Real ingredients. / Clean energy.</div>
+    <div class="in-cap">Cold-pressed at dawn. / Sealed by noon.</div>
   </div>
 </div>
 
@@ -767,9 +766,8 @@ const inHead=document.querySelector('.in-head .line');
 const inCap=document.querySelector('.in-cap');
 const inIcons=[...document.querySelectorAll('.in-icons button')];
 const STEPS=[
-  {head:'PRESSED, / NOT BAKED',cap:'Real ingredients. / Clean energy.',ry:0},
-  {head:'WRAPPED / SAME DAY',cap:'Cold-pressed at dawn. / Sealed by noon.',ry:180},
-  {head:null,cap:'12g plant protein. / No crash.',ry:360},
+  {head:'WRAPPED / SAME DAY',cap:'Cold-pressed at dawn. / Sealed by noon.',ry:0},
+  {head:null,cap:'12g plant protein. / No crash.',ry:180},
 ];
 let insideStep=-1, flipAngle=0, flipTween=null, stormQ=0;
 function setHeadline(idx){
