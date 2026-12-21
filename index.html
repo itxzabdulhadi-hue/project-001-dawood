@@ -248,6 +248,122 @@ body.dragging *{user-select:none !important;}
   *{animation:none !important;transition:none !important;}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== 3MEEM premium store (new e-commerce layer) ===== */
+:root{
+  --gold:#b8893f;
+  --gold-soft:#d8b878;
+  --paper:#fbf7f1;
+  --muted:rgba(28,26,31,.6);
+  --line:rgba(28,26,31,.12);
+}
+.ec{font-family:'Jost','Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);}
+.ec *{box-sizing:border-box;}
+.ec-section{max-width:1180px;margin:0 auto;padding:96px 24px;}
+.ec-section--alt{background:var(--paper);}
+.ec-section--alt > *{max-width:1180px;margin-left:auto;margin-right:auto;}
+.ec-head{margin-bottom:44px;max-width:700px;}
+.ec-kicker{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+.ec-h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,60px);line-height:1.02;margin:10px 0 0;letter-spacing:-.01em;}
+.ec-h2--light{color:#f3ece3;}
+.ec-lead{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.6;}
+
+.ec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+.ec-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;}
+.ec-card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(40,30,20,.4);}
+.ec-bottle-wrap{position:relative;height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fffdfa,#f1e8dc);overflow:hidden;}
+.ec-bottle-wrap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%, var(--c), transparent 60%);opacity:.16;}
+.ec-bottle{height:262px;width:auto;filter:drop-shadow(0 22px 28px rgba(0,0,0,.18));position:relative;z-index:1;}
+.ec-card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.ec-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.ec-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;line-height:1;margin:0;}
+.ec-rating{font-size:13px;color:var(--gold);display:flex;align-items:center;gap:6px;}
+.ec-rating span{color:var(--muted);font-family:'Jost',sans-serif;}
+.ec-desc{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0;}
+.ec-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;}
+.ec-price{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;}
+.ec-add{border:none;border-radius:99px;padding:11px 18px;background:var(--ink);color:#f3ece3;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .2s;}
+.ec-add:hover{background:var(--gold);}
+.ec-view{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start;}
+.ec-view:hover{color:var(--ink);}
+
+.ec-col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.ec-col{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;padding:22px;color:#fff;background:linear-gradient(160deg,var(--c),#1c1a1f);}
+.ec-col img{position:absolute;right:-10px;top:50%;transform:translateY(-50%);height:230px;width:auto;opacity:.92;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35));}
+.ec-col h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;margin:0 0 4px;position:relative;z-index:1;}
+.ec-col p{margin:0 0 6px;font-size:13.5px;opacity:.9;position:relative;z-index:1;max-width:78%;}
+.ec-col-items{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;opacity:.8;position:relative;z-index:1;}
+.ec-col-btn{margin-top:12px;display:inline-block;font-family:'DM Mono',monospace;font-size:12px;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:8px 14px;color:#fff;text-decoration:none;position:relative;z-index:1;}
+
+.ec-story{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#16140f;color:#f3ece3;}
+.ec-story-media{position:relative;background:radial-gradient(circle at 50% 40%,#3a2c20,transparent 70%),#16140f;display:flex;align-items:center;justify-content:center;}
+.ec-story-media img{height:60%;max-height:420px;width:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5));}
+.ec-story-body{padding:clamp(40px,6vw,90px);}
+.ec-story-body p{color:rgba(243,236,227,.72);font-size:16px;line-height:1.7;margin:18px 0;}
+.ec-stats{display:flex;gap:36px;margin-top:26px;}
+.ec-stats strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:600;}
+.ec-stats span{font-size:12.5px;color:rgba(243,236,227,.6);font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;}
+
+.ec-rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.ec-rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;}
+.ec-rev .ec-stars{color:var(--gold);letter-spacing:2px;}
+.ec-rev p{font-size:14.5px;line-height:1.6;color:var(--ink);margin:0;}
+.ec-rev-by{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
+
+.ec-news{background:var(--ink);color:#f3ece3;padding:clamp(50px,7vw,90px) 24px;text-align:center;}
+.ec-news-inner{max-width:560px;margin:0 auto;}
+.ec-news p{color:rgba(243,236,227,.72);margin:12px 0 22px;}
+.ec-news-form{display:flex;gap:10px;max-width:440px;margin:0 auto;}
+.ec-news-form input{flex:1;border:none;border-radius:99px;padding:14px 18px;font-family:'Jost',sans-serif;font-size:14px;}
+.ec-news-form button{border:none;border-radius:99px;padding:14px 24px;background:var(--gold);color:#16140f;font-family:'DM Mono',monospace;font-size:12px;cursor:pointer;}
+
+.ec-footer{background:#0f0e0b;color:rgba(243,236,227,.78);padding:64px 24px 30px;}
+.ec-foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:30px;}
+.ec-logo{font-family:'Archivo Black',sans-serif;font-size:26px;letter-spacing:-.02em;color:#f3ece3;}
+.ec-foot-brand p{font-size:13.5px;max-width:240px;margin:12px 0 0;line-height:1.6;}
+.ec-footer h4{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,236,227,.5);margin:0 0 12px;}
+.ec-footer a{display:block;color:rgba(243,236,227,.78);text-decoration:none;font-size:14px;margin-bottom:8px;}
+.ec-footer a:hover{color:var(--gold);}
+.ec-foot-bottom{max-width:1180px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(243,236,227,.12);font-size:12px;font-family:'DM Mono',monospace;letter-spacing:.06em;color:rgba(243,236,227,.4);}
+
+.ec-overlay{position:fixed;inset:0;background:rgba(20,18,14,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:200;}
+.ec-overlay.open{opacity:1;pointer-events:auto;}
+.ec-drawer{position:fixed;top:0;right:0;height:100%;width:min(390px,92vw);background:var(--paper);z-index:210;transform:translateX(100%);transition:transform .34s cubic-bezier(.22,.8,.24,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);}
+.ec-drawer.open{transform:translateX(0);}
+.ec-drawer header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;}
+.ec-drawer header button{background:none;border:none;font-size:24px;cursor:pointer;line-height:1;color:var(--ink);}
+.ec-cart-items{flex:1;overflow:auto;padding:14px 22px;}
+.ec-empty{padding:40px 4px;color:var(--muted);font-size:14px;}
+.ec-cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;}
+.ec-cart-item img{width:54px;height:64px;object-fit:contain;border-radius:8px;background:#fff;}
+.ec-ci-body{flex:1;min-width:0;}
+.ec-ci-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;}
+.ec-ci-price{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
+.ec-qty{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;margin-top:6px;}
+.ec-qty button{width:24px;height:24px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;line-height:1;}
+.ec-ci-rm{background:none;border:none;cursor:pointer;font-size:11px;color:var(--muted);text-decoration:underline;align-self:flex-start;}
+.ec-drawer footer{padding:18px 22px;border-top:1px solid var(--line);}
+.ec-sub{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;margin-bottom:12px;}
+.ec-checkout{width:100%;border:none;border-radius:99px;padding:14px;background:var(--ink);color:#f3ece3;font-family:'DM Mono',monospace;font-size:13px;cursor:pointer;}
+.ec-checkout:hover{background:var(--gold);color:#16140f;}
+
+/* keep obsolete original sections in DOM (Hero module needs them) but hide from view */
+#inside,#inFront,#shop,#range{display:none !important;}
+
+@media(max-width:860px){
+  .ec-story{grid-template-columns:1fr;}
+  .ec-story-media{min-height:320px;}
+  .ec-foot-grid{grid-template-columns:1fr 1fr;}
+  .ec-news-form{flex-direction:column;}
+}
+@media(max-width:560px){
+  .ec-section{padding:64px 18px;}
+  .ec-foot-grid{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body class="locked">
 <canvas id="gl"></canvas>
@@ -260,10 +376,11 @@ body.dragging *{user-select:none !important;}
   </div>
   <div class="pill" id="navpill">
     <span class="hl" id="navhl"></span>
-    <a href="#inside" data-sec="inside">Home</a>
-    <a href="#flavors" data-sec="flavors">Scents</a>
-    <a href="#shop" data-sec="shop">Shop</a>
-    <a href="#range" data-sec="range">Review</a>
+    <a href="#flavors" data-sec="flavors">Home</a>
+    <a href="#featured" data-sec="featured">Shop</a>
+    <a href="#collections" data-sec="collections">Collections</a>
+    <a href="#bestsellers" data-sec="bestsellers">Best Sellers</a>
+    <a href="#story" data-sec="story">About Us</a>
   </div>
   <div class="nav-right">
         <div class="basket" id="basket">
@@ -271,7 +388,7 @@ body.dragging *{user-select:none !important;}
       <span>Cart</span>
       <span class="badge" id="badge">0</span>
     </div>
-    <div class="firstdib dib">First dibs</div>
+    
   </div>
 </nav>
 
@@ -340,6 +457,95 @@ body.dragging *{user-select:none !important;}
   <div class="thumbs" id="thumbs"></div>
   <button id="buy" disabled><span class="bt">Pick 3 more</span><span class="pr">$7.48</span></button>
 </section>
+
+
+<!-- ===================== NEW 3MEEM E-COMMERCE STORE ===================== -->
+<main class="ec">
+
+  <section id="featured" class="ec-section">
+    <div class="ec-head">
+      <span class="ec-kicker">Our Collection</span>
+      <h2 class="ec-h2">Featured Scents</h2>
+      <p class="ec-lead">Five bold fragrances, pressed from real ingredients &mdash; not synthetics. Discover the one that becomes your signature.</p>
+    </div>
+    <div class="ec-grid" id="featuredGrid"></div>
+  </section>
+
+  <section id="collections" class="ec-section ec-section--alt">
+    <div class="ec-head">
+      <span class="ec-kicker">Explore</span>
+      <h2 class="ec-h2">Shop by Collection</h2>
+    </div>
+    <div class="ec-col-grid" id="collectionsGrid"></div>
+  </section>
+
+  <section id="bestsellers" class="ec-section">
+    <div class="ec-head">
+      <span class="ec-kicker">Loved by many</span>
+      <h2 class="ec-h2">Best Sellers</h2>
+    </div>
+    <div class="ec-grid" id="bestGrid"></div>
+  </section>
+
+  <section id="story" class="ec-story">
+    <div class="ec-story-media"><img src="assets/bottle-oud.png" alt="3MEEM bottle"></div>
+    <div class="ec-story-body">
+      <span class="ec-kicker">Our Story</span>
+      <h2 class="ec-h2 ec-h2--light">Crafted from what's real</h2>
+      <p>3MEEM began with a simple refusal: perfume shouldn't be a list of chemicals you can't pronounce. Every bottle is built from real ingredients &mdash; bergamot, oud, rose, saffron, white musk &mdash; pressed and blended into an Eau de Parfum that smells like something, not nothing.</p>
+      <p>Small-batch, long-lasting, and made to be worn every day. This is fragrance for people who'd rather smell like themselves, turned up.</p>
+      <div class="ec-stats">
+        <div><strong>5</strong><span>Signature scents</span></div>
+        <div><strong>50 ML</strong><span>Eau de Parfum</span></div>
+        <div><strong>12h+</strong><span>Lasting wear</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="ec-section ec-section--alt">
+    <div class="ec-head">
+      <span class="ec-kicker">Reviews</span>
+      <h2 class="ec-h2">What people say</h2>
+    </div>
+    <div class="ec-rev-grid" id="reviewsGrid"></div>
+  </section>
+
+  <section id="newsletter" class="ec-news">
+    <div class="ec-news-inner">
+      <h2 class="ec-h2 ec-h2--light">Join the list</h2>
+      <p>Early access to drops, scent notes, and the occasional discount. No noise.</p>
+      <form class="ec-news-form" onsubmit="return false;">
+        <input type="email" placeholder="you@email.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" class="ec-footer">
+  <div class="ec-foot-grid">
+    <div class="ec-foot-brand">
+      <div class="ec-logo">3MEEM</div>
+      <p>Real ingredients. Bold scent. Worn daily.</p>
+    </div>
+    <div><h4>Shop</h4><a href="#featured">All Scents</a><a href="#bestsellers">Best Sellers</a><a href="#collections">Collections</a></div>
+    <div><h4>About</h4><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#newsletter">Newsletter</a></div>
+    <div><h4>Support</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Privacy</a></div>
+    <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Pinterest</a></div>
+  </div>
+  <div class="ec-foot-bottom">&copy; 2026 3MEEM &middot; &#1605;&#1588;&#1603;&#1575;&#1577;. All rights reserved.</div>
+</footer>
+
+<div id="cartOverlay" class="ec-overlay"></div>
+<aside id="cartDrawer" class="ec-drawer">
+  <header><span>Your Cart</span><button id="cartClose" aria-label="Close cart">&times;</button></header>
+  <div id="cartItems" class="ec-cart-items"></div>
+  <footer>
+    <div class="ec-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <button id="cartCheckout" class="ec-checkout">Checkout</button>
+  </footer>
+</aside>
 
 <script type="importmap">
 { "imports": {
@@ -984,15 +1190,13 @@ const navLinks=[...document.querySelectorAll('#navpill a')];
 const navhl=document.getElementById('navhl');
 function updateNav(){
   const nav=document.getElementById('nav');
-  const secs=['flavors','inside','shop','range'].map(id=>document.getElementById(id));
+  const secs=['flavors','featured','collections','bestsellers','story'].map(id=>document.getElementById(id));
   let active=0;
-  secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=vh*0.35)active=i;});
+  secs.forEach((s,i)=>{if(s){const r=s.getBoundingClientRect();if(r.top<=vh*0.35)active=i;}});
   navLinks.forEach((a,i)=>a.classList.toggle('active',i===active));
   const link=navLinks[active];const lr=link.getBoundingClientRect();const pr=nav.querySelector('.pill').getBoundingClientRect();
   navhl.style.left=(lr.left-pr.left)+'px';navhl.style.width=lr.width+'px';
-  const overRange=active===3;
-  nav.classList.toggle('dark',overRange);
-  nav.classList.toggle('light',active===2);
+  nav.classList.toggle('dark',active===0||active===4);
 }
 
 /* ===================== BITS (hero floating) ===================== */
@@ -1190,6 +1394,140 @@ function updateStorm(){
 
 buildStorm();
 init();
+
+/* ===================== 3MEEM STORE LOGIC (appended) ===================== */
+(function(){
+  const BOTTLE=['oud','amber','rose','musk','saffron'];
+  const PRICE=[78,72,68,64,75];
+  const RATING=[4.9,4.8,4.7,4.6,4.9];
+  const REVIEWS_COUNT=[128,96,74,58,112];
+  const PRODUCTS=FLAVORS.map((f,i)=>({
+    key:f.name, name:f.name, color:f.color,
+    img:'assets/bottle-'+BOTTLE[i]+'.png',
+    price:PRICE[i], rating:RATING[i], reviews:REVIEWS_COUNT[i],
+    desc:f.comp
+  }));
+  const COLLECTIONS=[
+    {name:'Woody & Oud',     color:'#c0392b', img:'assets/bottle-oud.png',     blurb:'Deep, resinous blends woven with smoke and amber.',     items:'Oud Noir · Amber Oud · Saffron Bloom'},
+    {name:'Floral & Soft',   color:'#d396a7', img:'assets/bottle-rose.png',    blurb:'Petals, peony and a tender wash of white musk.',        items:'Rose Nectar · White Musk'},
+    {name:'Fresh & Bright',  color:'#d98a3c', img:'assets/bottle-saffron.png', blurb:'Citrus sparks laid over clean white tea.',             items:'Saffron Bloom · White Musk'},
+    {name:'Warm & Gourmand', color:'#c8923f', img:'assets/bottle-amber.png',   blurb:'Amber, vanilla and soft woods for cooler nights.',    items:'Amber Oud · Oud Noir'}
+  ];
+  const REVIEWS=[
+    {name:'Amara K.',  loc:'London',     r:5, t:'The Oud Noir is unreal. Lasts all day and people keep asking what I wear.'},
+    {name:'Daniel R.', loc:'New York',   r:5, t:'Bought the 3-pack and wear Rose Nectar daily. Worth every penny.'},
+    {name:'Mei L.',    loc:'Singapore',  r:4, t:'Elegant and not too sweet. Saffron Bloom is my favourite so far.'},
+    {name:'Tom B.',    loc:'Sydney',     r:5, t:"Finally a niche scent that doesn't cost a fortune. Beautiful bottles too."}
+  ];
+  const stars=r=>{const f=Math.round(r);return '★★★★★'.slice(0,f)+'☆☆☆☆☆'.slice(0,5-f);};
+  const money=n=>'$'+n.toFixed(2);
+
+  function productCard(p){
+    return '<article class="ec-card" data-key="'+p.key+'" data-name="'+p.name+'" data-price="'+p.price+'">'
+      +'<div class="ec-bottle-wrap" style="--c:'+p.color+'"><img class="ec-bottle" src="'+p.img+'" alt="'+p.name+'"></div>'
+      +'<div class="ec-card-body">'
+      +'<div class="ec-eyebrow">Eau de Parfum · 50 ML</div>'
+      +'<h3 class="ec-name">'+p.name+'</h3>'
+      +'<div class="ec-rating">'+stars(p.rating)+' <span>'+p.rating.toFixed(1)+' ('+p.reviews+')</span></div>'
+      +'<p class="ec-desc">'+p.desc+'</p>'
+      +'<div class="ec-row"><span class="ec-price">'+money(p.price)+'</span><button class="ec-add">Add to cart</button></div>'
+      +'<a class="ec-view" href="#featured">View details &rarr;</a>'
+      +'</div></article>';
+  }
+  const featuredGrid=document.getElementById('featuredGrid');
+  const bestGrid=document.getElementById('bestGrid');
+  const collectionsGrid=document.getElementById('collectionsGrid');
+  const reviewsGrid=document.getElementById('reviewsGrid');
+  if(featuredGrid) featuredGrid.innerHTML=PRODUCTS.map(productCard).join('');
+  if(bestGrid) bestGrid.innerHTML=[0,4,1].map(i=>productCard(PRODUCTS[i])).join('');
+  if(collectionsGrid) collectionsGrid.innerHTML=COLLECTIONS.map(c=>
+    '<article class="ec-col" style="--c:'+c.color+'">'
+    +'<img src="'+c.img+'" alt="'+c.name+'">'
+    +'<div><h3>'+c.name+'</h3><p>'+c.blurb+'</p>'
+    +'<div class="ec-col-items">'+c.items+'</div><br>'
+    +'<a class="ec-col-btn" href="#featured">Explore Collection &rarr;</a></div>'
+    +'</article>').join('');
+  if(reviewsGrid) reviewsGrid.innerHTML=REVIEWS.map(r=>
+    '<article class="ec-rev"><div class="ec-stars">'+stars(r.r)+'</div>'
+    +'<p>'+r.t+'</p>'
+    +'<div class="ec-rev-by">'+r.name+' · '+r.loc+'</div></article>').join('');
+
+  /* ---- Cart ---- */
+  const CART={};
+  const cartCount=()=>Object.values(CART).reduce((a,c)=>a+c.qty,0);
+  const cartTotal=()=>Object.values(CART).reduce((a,c)=>a+c.price*c.qty,0);
+  function flyImg(imgEl){
+    if(REDUCED||!imgEl) return;
+    const r=imgEl.getBoundingClientRect();
+    const b=document.getElementById('basket').getBoundingClientRect();
+    const fly=document.createElement('img');
+    fly.src=imgEl.src;
+    fly.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;object-fit:contain;z-index:9999;pointer-events:none;';
+    document.body.appendChild(fly);
+    const dx=(b.left+b.width/2)-(r.left+r.width/2), dy=(b.top+b.height/2)-(r.top+r.height/2);
+    fly.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.15)',opacity:.2}],
+      {duration:800,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).onfinish=()=>{
+      fly.remove();
+      const bb=document.getElementById('basket');
+      bb.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:300});
+    };
+  }
+  function addToCart(key,name,price,imgEl){
+    if(CART[key]) CART[key].qty++; else CART[key]={name,price,qty:1,img:imgEl?imgEl.src:''};
+    const badge=document.getElementById('badge'); if(badge) badge.textContent=cartCount();
+    flyImg(imgEl);
+    renderCart(); openCart();
+  }
+  function changeQty(key,d){const c=CART[key];if(!c)return;c.qty+=d;if(c.qty<=0)delete CART[key];syncBadge();renderCart();}
+  function removeItem(key){delete CART[key];syncBadge();renderCart();}
+  function syncBadge(){const b=document.getElementById('badge');if(b)b.textContent=cartCount();}
+  function renderCart(){
+    const box=document.getElementById('cartItems'); if(!box) return;
+    const keys=Object.keys(CART);
+    if(!keys.length){box.innerHTML='<div class="ec-empty">Your cart is empty.</div>';}
+    else{
+      box.innerHTML=keys.map(k=>{const c=CART[k];
+        return '<div class="ec-cart-item"><img src="'+c.img+'" alt="">'
+          +'<div class="ec-ci-body"><div class="ec-ci-name">'+c.name+'</div>'
+          +'<div class="ec-ci-price">'+money(c.price)+' · 50 ML</div>'
+          +'<div class="ec-qty"><button data-dec="'+k+'">−</button><span>'+c.qty+'</span><button data-inc="'+k+'">+</button></div></div>'
+          +'<button class="ec-ci-rm" data-rm="'+k+'">Remove</button></div>';
+      }).join('');
+    }
+    const st=document.getElementById('cartSubtotal'); if(st) st.textContent=money(cartTotal());
+  }
+  const drawer=document.getElementById('cartDrawer'), overlay=document.getElementById('cartOverlay');
+  function openCart(){if(drawer)drawer.classList.add('open');if(overlay)overlay.classList.add('open');}
+  function closeCart(){if(drawer)drawer.classList.remove('open');if(overlay)overlay.classList.remove('open');}
+  const basket=document.getElementById('basket');
+  if(basket) basket.addEventListener('click',openCart);
+  const cartClose=document.getElementById('cartClose'); if(cartClose) cartClose.addEventListener('click',closeCart);
+  if(overlay) overlay.addEventListener('click',closeCart);
+  const checkout=document.getElementById('cartCheckout');
+  if(checkout) checkout.addEventListener('click',()=>{if(cartCount())alert('Thank you! This is a demo store — checkout is not connected to a payment processor.');});
+  const cartItems=document.getElementById('cartItems');
+  if(cartItems) cartItems.addEventListener('click',e=>{
+    const t=e.target;
+    if(t.dataset.inc) changeQty(t.dataset.inc,1);
+    else if(t.dataset.dec) changeQty(t.dataset.dec,-1);
+    else if(t.dataset.rm) removeItem(t.dataset.rm);
+  });
+  document.body.addEventListener('click',e=>{
+    const b=e.target.closest('.ec-add'); if(!b) return;
+    const card=b.closest('[data-key]');
+    const img=card?card.querySelector('.ec-bottle'):null;
+    addToCart(card.dataset.key, card.dataset.name, +card.dataset.price, img);
+  });
+
+  /* smooth-scroll nav links (reuses module's smoothScrollTo) */
+  document.querySelectorAll('#navpill a').forEach(a=>a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id&&id.startsWith('#')){const t=document.querySelector(id);if(t){e.preventDefault();smoothScrollTo(t.offsetTop);}}
+  }));
+
+  syncBadge(); renderCart();
+})();
+
 </script>
 </body>
 </html>
