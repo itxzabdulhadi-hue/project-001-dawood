@@ -64,7 +64,6 @@ body.dragging *{user-select:none !important;}
 #nav.dark .pill .hl{background:var(--cream);}
 #nav.dark .pill a{color:var(--cream);}
 .nav-right{display:flex;align-items:center;gap:10px;}
-.chip{height:37px;display:flex;align-items:center;padding:0 12px;border:1.5px solid currentColor;border-radius:99px;font-size:13px;font-weight:600;}
 .basket{position:relative;display:flex;align-items:center;height:37px;padding:0 12px 0 10px;border:1.5px solid currentColor;border-radius:99px;gap:8px;background:transparent;}
 .basket svg{width:18px;height:18px;}
 .badge{position:absolute;top:-8px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--ink);color:var(--cream);
@@ -203,8 +202,7 @@ body.dragging *{user-select:none !important;}
   .pill{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));top:auto;margin:0;justify-content:center;
     background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 0;}
   .brand .wm,#nav .firstdib{display:none;}
-  .chip{display:none;}
-  #flavors{} 
+  #flavors{}
   #title{top:auto;bottom:calc(120px + env(safe-area-inset-bottom));font-size:clamp(40px,12.5vw,64px);}
   #count{top:76px;right:14px;font-size:56px;}
   #auto{top:142px;right:16px;}
@@ -269,7 +267,6 @@ body.dragging *{user-select:none !important;}
     <a href="#range" data-sec="range">Review</a>
   </div>
   <div class="nav-right">
-    <div class="chip">% OFF</div>
     <div class="basket" id="basket">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
       <span>Cart</span>
