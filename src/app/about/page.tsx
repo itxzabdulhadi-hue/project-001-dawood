@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us | 3MEEM",
-  description: "The house of 3MEEM and Mishkat — a signature fragrance blending rose, black tea, bergamot, cassia, amber and cardamom.",
+  title: "About Us | 3MEEMS",
+  description: "The house of 3MEEMS and Mishkat — a signature fragrance blending rose, black tea, bergamot, cassia, amber and cardamom.",
 };
 
 export default function AboutPage() {
@@ -21,21 +21,21 @@ export default function AboutPage() {
         <div className="story-image">
           <Image
             src="/images/mishkat-photo.jpg"
-            alt="Mishkat by 3MEEM — red bottle with black and gold cap on a marble pedestal"
+            alt="Mishkat by 3MEEMS — red bottle with black and gold cap on a marble pedestal"
             fill
             sizes="(max-width: 800px) 100vw, 50vw"
             style={{ objectFit: "cover" }}
           />
-          <span className="story-image-caption">MISHKAT · مشكاة — 3MEEM</span>
+          <span className="story-image-caption">MISHKAT · مشكاة — <b className="meems">3MEEMS</b></span>
         </div>
         <div className="story-copy">
           <div className="story-copy-inner">
-            <span className="eyebrow eyebrow-gold">THE HOUSE OF 3MEEM</span>
+            <span className="eyebrow eyebrow-gold">THE HOUSE OF <b className="meems">3MEEMS</b></span>
             <span className="story-ornament">✦</span>
             <h2>From a single drop,<br /><em>a memory.</em></h2>
             <p>
               Some moments stay with us forever — a familiar embrace, a place we
-              long to return to. At 3MEEM, we believe scent has the power to
+              long to return to. At <b className="meems">3MEEMS</b>, we believe scent has the power to
               bring them back.
             </p>
             <p>

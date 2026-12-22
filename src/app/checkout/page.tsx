@@ -41,7 +41,7 @@ export default function CheckoutPage() {
       screenshotName ? `Payment screenshot: ${screenshotName} (attached in this chat)` : "Payment screenshot: attached in this chat",
     ] : ["", "Payment: Cash on delivery"];
     const message = [
-      "New order — 3MEEM",
+      "New order — 3MEEMS",
       "",
       "Customer details:",
       `Name: ${name}`,
@@ -70,7 +70,7 @@ export default function CheckoutPage() {
         <div className="jazzcash-box">
           <div className="jazzcash-head"><h3>Pay with JazzCash</h3><span>{formatPrice(subtotal + shipping)}</span></div>
           <div className="jazzcash-grid">
-            <div className="jazzcash-qrwrap"><Image src="/images/jazzcash-qr.png" alt="JazzCash QR code for 3MEEM payments" width={150} height={150} /><p>SCAN THE QR CODE</p></div>
+            <div className="jazzcash-qrwrap"><Image src="/images/jazzcash-qr.png" alt="JazzCash QR code for 3MEEMS payments" width={150} height={150} /><p>SCAN THE QR CODE</p></div>
             <div className="jazzcash-info">
               <p>Send <strong>{formatPrice(subtotal + shipping)}</strong> to our JazzCash number:</p>
               <p className="jazzcash-number">{JAZZCASH_NUMBER}</p>

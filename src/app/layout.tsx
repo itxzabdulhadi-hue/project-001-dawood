@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CartProvider } from "@/components/cart-provider";
 import { SiteShell } from "@/components/site-shell";
+import "@fontsource/league-spartan/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "3MEEM — Mishkat",
-  description: "Scroll through the making of Mishkat: rose, black tea, bergamot, cassia, amber and cardamom blended into a golden essence and bottled in the signature red 3MEEM flacon.",
+  title: "3MEEMS — Mishkat",
+  description: "Scroll through the making of Mishkat: rose, black tea, bergamot, cassia, amber and cardamom blended into a golden essence and bottled in the signature red 3MEEMS flacon.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

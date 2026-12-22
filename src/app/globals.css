@@ -67,8 +67,14 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 }
 
 /* ============ Brand/nav type, glass buttons, single-product shop ============ */
-/* All 3MEEM brand text and the SHOP / REVIEWS / ABOUT US labels: Arial bold. */
-.brand-name,.story-brand,.story-headline,.story-mark,.header-nav a,.story-nav-links a,.mobile-nav a,.brand-nav-link{font-family:Arial,Helvetica,sans-serif!important;font-weight:700!important}
+/* 3MEEMS wordmark (and the home "3MEEMS MISHKAT" button): League Spartan
+   ExtraBold. The SHOP / REVIEWS / ABOUT US labels: Arial bold. */
+.brand-name,.story-brand,.story-headline,.story-mark,.story-cta,.meems{font-family:'League Spartan',Arial,sans-serif!important;font-weight:800!important}
+/* League Spartan has shorter capitals than Arial: size inline mentions to
+   match the words around them, and keep the logo centred on the lettering. */
+.meems{font-style:normal;font-size:1.08em}
+.brand-mark-img,.story-brand-mark{position:relative;top:-2px}
+.header-nav a,.story-nav-links a,.mobile-nav a,.brand-nav-link{font-family:Arial,Helvetica,sans-serif!important;font-weight:700!important}
 
 /* Glass effect on buttons: translucent wine glass with a light edge,
    inner highlight and soft shadow (darkens/glows on hover). */
@@ -148,9 +154,33 @@ html:has(.story-root)::-webkit-scrollbar{display:none}
 }
 
 /* Brand lockup everywhere = homepage logo: gold meem symbol image +
-   bold black 3MEEM (cream on the dark footer). */
+   bold black 3MEEMS (cream on the dark footer). */
 .brand-name{color:#1d1509}
 .brand-mark-img{height:36px;width:auto;display:block;flex:none}
 @media(max-width:600px){
   .brand-mark-img{height:30px}
+}
+
+/* ============ Crystal buttons: SHOP / REVIEWS / ABOUT US ============ */
+/* Cut-crystal look: clear glossy body with a hard top reflection, angled
+   facet glints and a faint prismatic tint; a thin gold rim keeps the edge
+   visible on the pale backgrounds, and light sweeps across on hover. */
+.header-nav a,.story-nav-links a,.mobile-nav a{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:linear-gradient(115deg,transparent 14%,rgba(255,255,255,.85) 20%,transparent 27% 70%,rgba(255,255,255,.7) 75%,transparent 81%),linear-gradient(115deg,transparent 26%,rgba(110,140,195,.28) 28%,transparent 33% 65%,rgba(185,125,50,.24) 69%,transparent 71%),linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.6) 48%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.55)),linear-gradient(110deg,rgba(150,200,255,.55),rgba(255,255,255,.2) 32%,rgba(236,180,232,.45) 66%,rgba(255,206,110,.62));-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);box-shadow:0 0 0 1px rgba(173,128,66,.6),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(173,128,66,.3),inset 0 0 8px rgba(255,255,255,.7),0 7px 16px rgba(83,24,36,.18);text-shadow:0 1px 0 rgba(255,255,255,.9);transition:transform .2s,box-shadow .2s,color .2s}
+.header-nav a::after,.story-nav-links a::after,.mobile-nav a::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-75%;width:50%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.header-nav a:hover,.story-nav-links a:hover,.mobile-nav a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(173,128,66,.9),inset 0 1px 1px #fff,inset 0 -3px 5px rgba(173,128,66,.4),inset 0 0 10px rgba(255,255,255,.85),0 11px 22px rgba(83,24,36,.24)}
+.header-nav a:hover::after,.story-nav-links a:hover::after,.mobile-nav a:hover::after{left:125%}
+.header-nav a:focus-visible,.story-nav-links a:focus-visible,.mobile-nav a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.header-nav{gap:12px}
+.header-nav a{height:34px;padding:0 16px}
+.story-nav-links{gap:max(8px,calc(var(--nav-gap)*.35))}
+.story-nav-links a{min-height:max(32px,2.6em);padding:0 1.35em}
+.mobile-nav{gap:12px}
+.mobile-nav a{min-height:44px}
+@media(max-width:1100px){
+  .header-nav{gap:8px}
+  .header-nav a{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .header-nav a,.story-nav-links a,.mobile-nav a{transition:none}
+  .header-nav a::after,.story-nav-links a::after,.mobile-nav a::after{display:none}
 }

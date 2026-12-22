@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Reviews | 3MEEM",
-  description: "What people say about Mishkat by 3MEEM — worn, loved and remembered.",
+  title: "Reviews | 3MEEMS",
+  description: "What people say about Mishkat by 3MEEMS — worn, loved and remembered.",
 };
 
 const reviews = [

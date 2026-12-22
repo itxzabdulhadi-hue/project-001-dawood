@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * 3MEEM scroll story with a "3MEEM" hero headline.
+ * 3MEEMS scroll story with a "3MEEMS" hero headline.
  *
  * A faithful adaptation of the Emberleaf "Taste Autumn" 8-state
  * scroll-scrubbed page (fixed stage, Figma Smart-Animate states,
  * Lenis smooth wheel, settle-on-release), re-themed for the
- * 3MEEM Mishkat bottle: tea ingredients become perfume notes, the
+ * 3MEEMS Mishkat bottle: tea ingredients become perfume notes, the
  * funnel blends an essence drop, and the drop lands in the big
  * red Mishkat bottle whose black cap drops on like a lid
- * before the bottle shrinks under the 3MEEM wordmark.
+ * before the bottle shrinks under the 3MEEMS wordmark.
  */
 import Lenis from "lenis";
 import Link from "next/link";
@@ -348,7 +348,7 @@ function buildStates(m: Metrics): States {
 
   /* --- headline / dunes / flowers ---------------------------------- */
   const hx = d ? 92 : 22;
-  const hy = 298; // single line: crest cuts across its lower third
+  const hy = d ? 311 : 305; // single line: crest cuts across its lower third
   const dunesRestTopF = (m.dunesRestTopPx - m.oy) / m.u;
   const down = m.BELOW - dunesRestTopF + 40;
   const headline = [
@@ -874,6 +874,7 @@ export function StoryHome() {
     const fontsReady = (async () => {
       try {
         await Promise.all([
+          document.fonts.load('800 148px "League Spartan"'),
           document.fonts.load('148px Marcellus'),
           document.fonts.load('80px Marcellus'),
         ]);
@@ -935,9 +936,9 @@ export function StoryHome() {
         <div data-story="bgField" className="story-bg story-bg-field" />
         <div data-story="bgProd" className="story-bg story-bg-prod" />
 
-        <h1 data-story="headline" className="story-headline">3MEEM</h1>
+        <h1 data-story="headline" className="story-headline">3MEEMS</h1>
         <div data-story="essence" className="story-essence">ESSENCE</div>
-        <div data-story="mark" className="story-mark">3MEEM</div>
+        <div data-story="mark" className="story-mark">3MEEMS</div>
         <div data-story="markSub" className="story-mark-sub" lang="ar">
           MISHKAT&nbsp;&nbsp;·&nbsp;&nbsp;مشكاة&nbsp;&nbsp;·&nbsp;&nbsp;EAU DE PARFUM
         </div>
@@ -958,7 +959,7 @@ export function StoryHome() {
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img data-story="bottleBody" src="/images/mishkat-body.png" alt="Mishkat by 3MEEM — red perfume bottle with black and gold cap on a marble pedestal" draggable={false} className="story-bottle story-bottle-body" />
+        <img data-story="bottleBody" src="/images/mishkat-body.png" alt="Mishkat by 3MEEMS — red perfume bottle with black and gold cap on a marble pedestal" draggable={false} className="story-bottle story-bottle-body" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img data-story="bottleSpray" src="/images/mishkat-cap.png" alt="" draggable={false} className="story-bottle story-bottle-spray" />
 
@@ -970,7 +971,7 @@ export function StoryHome() {
           href="/products/mishkat-signature"
           className="story-cta"
         >
-          SHOP MISHKAT{product ? ` — ${formatPrice(product.price)}` : ""}
+          3MEEMS MISHKAT{product ? ` — ${formatPrice(product.price)}` : ""}
         </Link>
 
         <div data-story="hint" className="story-hint" aria-hidden="true">
@@ -980,17 +981,17 @@ export function StoryHome() {
       </div>
 
       <p className="sr-only">
-        3MEEM Mishkat — an eau de parfum blending rose, black tea, bergamot,
+        3MEEMS Mishkat — an eau de parfum blending rose, black tea, bergamot,
         cassia, amber and cardamom into a golden essence drop. Scroll to
         watch the notes blend in a glass funnel and fall into the red
         Mishkat bottle.
       </p>
 
-      <nav ref={navRef} className="story-nav" aria-label="3MEEM story navigation">
-        <button type="button" className="story-brand" onClick={() => jumpRef.current(0)} aria-label="3MEEM — back to start">
+      <nav ref={navRef} className="story-nav" aria-label="3MEEMS story navigation">
+        <button type="button" className="story-brand" onClick={() => jumpRef.current(0)} aria-label="3MEEMS — back to start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-meem.png" alt="" draggable={false} className="story-brand-mark" />
-          3MEEM
+          3MEEMS
         </button>
         <div className="story-nav-links">
           <Link href="/shop">SHOP</Link>
