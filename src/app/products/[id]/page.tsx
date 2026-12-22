@@ -7,7 +7,7 @@ export function generateStaticParams() { return products.map((product) => ({ id:
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const product = getProduct(id);
-  return { title: product ? `${product.name} Eau de Parfum | 3MEEM` : "Fragrance | 3MEEM", description: product?.description };
+  return { title: product ? `${product.name} Eau de Parfum | 3MEEMS` : "Fragrance | 3MEEMS", description: product?.description };
 }
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
